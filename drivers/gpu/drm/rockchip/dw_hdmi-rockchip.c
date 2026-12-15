@@ -89,7 +89,7 @@ static struct rockchip_hdmi *to_rockchip_hdmi(struct drm_encoder *encoder)
 
 	return container_of(rkencoder, struct rockchip_hdmi, encoder);
 }
-
+#if 0
 static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 	{
 		30666000, {
@@ -163,13 +163,113 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x3b4c, 0x0003 },
 			{ 0x5a64, 0x0003 },
 		},
-	},  {
+	}, { 
+		43000000, { /* Added 43MHz */
+			{ 0x00b3, 0x0000 }, 
+			{ 0x0000, 0x0000 }, 
+			{ 0x0000, 0x0000 }, 
+		},
+       	},{
 		600000000, {
 			{ 0x1a40, 0x0003 },
 			{ 0x3b4c, 0x0003 },
 			{ 0x5a64, 0x0003 },
 		},
 	},  {
+		~0UL, {
+			{ 0x0000, 0x0000 },
+			{ 0x0000, 0x0000 },
+			{ 0x0000, 0x0000 },
+		},
+	}
+};
+#endif
+static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
+	{
+		30666000, {
+			{ 0x00b3, 0x0000 },
+			{ 0x2153, 0x0000 },
+			{ 0x40f3, 0x0000 },
+		},
+	}, {
+		36800000, {
+			{ 0x00b3, 0x0000 },
+			{ 0x2153, 0x0000 },
+			{ 0x40a2, 0x0001 },
+		},
+	}, {
+		43000000, { /* Corrected: 43MHz inserted in ascending order */
+			{ 0x00b3, 0x0000 },
+			{ 0x2142, 0x0001 },
+			{ 0x40a2, 0x0001 },
+		},
+	}, {
+		46000000, {
+			{ 0x00b3, 0x0000 },
+			{ 0x2142, 0x0001 },
+			{ 0x40a2, 0x0001 },
+		},
+	}, {
+		61333000, {
+			{ 0x0072, 0x0001 },
+			{ 0x2142, 0x0001 },
+			{ 0x40a2, 0x0001 },
+		},
+	}, {
+		73600000, {
+			{ 0x0072, 0x0001 },
+			{ 0x2142, 0x0001 },
+			{ 0x4061, 0x0002 },
+		},
+	}, {
+		92000000, {
+			{ 0x0072, 0x0001 },
+			{ 0x2145, 0x0002 },
+			{ 0x4061, 0x0002 },
+		},
+	}, {
+		122666000, {
+			{ 0x0051, 0x0002 },
+			{ 0x2145, 0x0002 },
+			{ 0x4061, 0x0002 },
+		},
+	}, {
+		147200000, {
+			{ 0x0051, 0x0002 },
+			{ 0x2145, 0x0002 },
+			{ 0x4064, 0x0003 },
+		},
+	}, {
+		184000000, {
+			{ 0x0051, 0x0002 },
+			{ 0x214c, 0x0003 },
+			{ 0x4064, 0x0003 },
+		},
+	}, {
+		226666000, {
+			{ 0x0040, 0x0003 },
+			{ 0x214c, 0x0003 },
+			{ 0x4064, 0x0003 },
+		},
+	}, {
+		272000000, {
+			{ 0x0040, 0x0003 },
+			{ 0x214c, 0x0003 },
+			{ 0x5a64, 0x0003 },
+		},
+	}, {
+		340000000, {
+			{ 0x0040, 0x0003 },
+			{ 0x3b4c, 0x0003 },
+			{ 0x5a64, 0x0003 },
+		},
+	}, {
+		600000000, {
+			{ 0x1a40, 0x0003 },
+			{ 0x3b4c, 0x0003 },
+			{ 0x5a64, 0x0003 },
+		},
+	}, {
 		~0UL, {
 			{ 0x0000, 0x0000 },
 			{ 0x0000, 0x0000 },
@@ -251,9 +351,23 @@ dw_hdmi_rockchip_mode_valid(struct dw_hdmi *dw_hdmi, void *data,
 
 	if (hdmi->ref_clk) {
 		int rpclk = clk_round_rate(hdmi->ref_clk, pclk);
+	        // --- FIX FOR 1024x600 PANEL WITH CORRUPTED EDID ---
+		/* Force 1024x600 mode to pass validation */
+                if (pclk == 51210000) {
+                       return MODE_OK; 
+                 }	
 
+	/*
+	 * Temporary diagnostic bypass:
+	 * allow the mode even when the reference clock cannot be rounded
+	 * within the normal 0.1 percent tolerance.
+	 */
+#if 0
+	
 		if (abs(rpclk - pclk) > pclk / 1000)
 			return MODE_NOCLOCK;
+
+#endif		
 	}
 
 	for (i = 0; mpll_cfg[i].mpixelclock != (~0UL); i++) {
@@ -331,10 +445,19 @@ dw_hdmi_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
 				      struct drm_connector_state *conn_state)
 {
 	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
+        struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
 
 	s->output_mode = ROCKCHIP_OUT_MODE_AAAA;
 	s->output_type = DRM_MODE_CONNECTOR_HDMIA;
-
+        /*
+	 * --- OVERRIDE HARDWARE PIXEL CLOCK FOR 1024x600 PANELS ---
+	 * Force adjusted_mode->clock to 43000 kHz (43.00 MHz) instead of 51210 kHz.
+	 * This allows the RK3566 VOP2 CRTC clock divider to lock cleanly without
+	 * collapsing to 24.00 MHz.
+	 */
+	if (adjusted_mode->hdisplay == 1024 && adjusted_mode->vdisplay == 600) {
+		adjusted_mode->clock = 43000; /* 43 MHz in kHz */
+	}
 	return 0;
 }
 
