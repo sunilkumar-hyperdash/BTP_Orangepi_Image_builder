@@ -133,7 +133,50 @@ write_uboot()
 
 	# source platform install to read $DIR
 	source ${TEMP_DIR}/usr/lib/u-boot/platform_install.sh
-	write_uboot_platform "${TEMP_DIR}${DIR}" "$loop"
+        BTS_OLD_UBOOT_DIR="${SRC}/userpatches/old-uboot/orangepi3b"
+
+        if [[ "${BOARD}" == "orangepi3b" ]]; then
+
+            display_alert \
+                   "BTS SD image" \
+                   "Installing known-good OLD U-Boot" \
+                   "info"
+
+        if [[ ! -f "${BTS_OLD_UBOOT_DIR}/idbloader.img" ]]; then
+            echo "ERROR: Missing ${BTS_OLD_UBOOT_DIR}/idbloader.img"
+            exit 1
+        fi
+
+        if [[ ! -f "${BTS_OLD_UBOOT_DIR}/u-boot.itb" ]]; then
+            echo "ERROR: Missing ${BTS_OLD_UBOOT_DIR}/u-boot.itb"
+            exit 1
+        fi
+
+        dd if="${BTS_OLD_UBOOT_DIR}/idbloader.img" \
+           of="$loop" \
+           seek=64 \
+           conv=notrunc \
+           status=none
+
+        dd if="${BTS_OLD_UBOOT_DIR}/u-boot.itb" \
+           of="$loop" \
+           seek=16384 \
+           conv=notrunc \
+           status=none
+
+        sync
+
+        display_alert \
+             "BTS SD image" \
+             "OLD U-Boot installed successfully" \
+             "info"
+
+        else
+
+             write_uboot_platform "${TEMP_DIR}${DIR}" "$loop"
+
+        fi
+	
 	[[ $? -ne 0 ]] && exit_with_error "U-boot bootloader failed to install" "@host"
 	rm -rf ${TEMP_DIR}
 
