@@ -1,0 +1,20 @@
+--- arch/arm/dts/rk3568-u-boot.dtsi
++++ arch/arm/dts/rk3568-u-boot.dtsi
+@@ -14,7 +14,7 @@
+ 	};
+ 
+ 	chosen {
+-		stdout-path = &uart2;
++		stdout-path = &uart7;
+ 		u-boot,spl-boot-order = &sdmmc0, &sdhci, &nandc0, &spi_nand, &spi_nor;
+ 	};
+ };
+@@ -28,7 +28,7 @@
+ 	u-boot,dm-pre-reloc;
+ };
+ 
+-&uart2 {
++&uart7 {
+ 	clock-frequency = <24000000>;
+ 	u-boot,dm-spl;
+ 	/delete-property/ pinctrl-names;

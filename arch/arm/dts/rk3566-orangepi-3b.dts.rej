@@ -1,0 +1,15 @@
+--- arch/arm/dts/rk3566-orangepi-3b.dts
++++ arch/arm/dts/rk3566-orangepi-3b.dts
+@@ -176,8 +176,10 @@
+ 	status = "okay";
+ };
+ 
+-&uart2 {
+-	status = "okay";
++&uart7 {
++        pinctrl-names = "default";
++        pinctrl-0 = <&uart7m2_xfer>;
++        status = "okay";
+ };
+ 
+ &gpu {
