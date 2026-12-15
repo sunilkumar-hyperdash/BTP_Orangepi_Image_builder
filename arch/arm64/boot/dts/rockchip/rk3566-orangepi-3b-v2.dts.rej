@@ -1,0 +1,11 @@
+--- arch/arm64/boot/dts/rockchip/rk3566-orangepi-3b-v2.dts
++++ arch/arm64/boot/dts/rockchip/rk3566-orangepi-3b-v2.dts
+@@ -284,7 +284,7 @@
+ 
+ &gpu {
+ 	mali-supply = <&vdd_gpu>;
+-	status = "disabled";
++	status = "okay";
+ };
+ 
+ &hdmi {
