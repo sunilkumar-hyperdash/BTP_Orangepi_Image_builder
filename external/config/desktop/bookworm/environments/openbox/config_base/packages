@@ -1,0 +1,11 @@
+xorg
+xserver-xorg
+lightdm
+openbox
+obconf
+tint2
+dbus-x11
+x11-xserver-utils
+network-manager
+network-manager-gnome
+policykit-1
