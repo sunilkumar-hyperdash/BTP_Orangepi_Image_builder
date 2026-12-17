@@ -17,16 +17,16 @@
 *.patch
 .~lock.*
 
-b.sh
-.tmp
-kernel/*
-!kernel/orange-pi-6.6-rk35xx
-output
-u-boot/*
-!u-boot/v2017.09-rk3588
-toolchains
+/b.sh
+/.tmp
+/kernel/*
+!/kernel/orange-pi-6.6-rk35xx
+/output
+/u-boot/*
+!/u-boot/v2017.09-rk3588
+/toolchains
 
-mkimage.sh
+/mkimage.sh
 
 !external/patch/u-boot
 !external/patch/kernel
@@ -34,6 +34,8 @@ mkimage.sh
 !external/packages/bsp/common/etc/kernel
 !external/packages/bsp/rk3588/etc/kernel
 !userpatches/**/*.patch
+!userpatches/**/*.img
+!userpatches/**/*.tar.gz
 
 external/cache/.gpg
 external/cache/hash
