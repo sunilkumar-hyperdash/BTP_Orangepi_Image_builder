@@ -1,0 +1,18 @@
+[Unit]
+Description=BTS Kiosk Application
+After=lightdm.service nginx.service supervisor.service
+Requires=lightdm.service
+ConditionPathExists=/var/lib/bts/app
+ConditionPathExists=!/var/lib/bts/install
+
+[Service]
+Type=simple
+User=kiosk
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/kiosk/.Xauthority
+ExecStart=/usr/local/bin/kiosk.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

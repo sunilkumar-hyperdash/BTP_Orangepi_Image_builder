@@ -1,0 +1,9 @@
+from enum import Enum
+
+
+class ApplicationErrorTypes(Enum):
+    NOT_DEFINED = "NOT_DEFINED"
+    COMMUNICATIONS = "COMMUNICATIONS"
+    DEVICE = "DEVICE"
+    HISTORICAL_DATA = "HISTORICAL_DATA"
+    UTILITIES = "UTILITIES"

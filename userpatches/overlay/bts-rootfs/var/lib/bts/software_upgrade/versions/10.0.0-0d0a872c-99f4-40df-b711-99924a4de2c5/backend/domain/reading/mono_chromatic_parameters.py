@@ -1,0 +1,3 @@
+from domain.reading.led_reading_parameters import LedReadingParameters
+
+MonoChromaticReadingParameters = LedReadingParameters

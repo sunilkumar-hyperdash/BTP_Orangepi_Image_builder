@@ -1,0 +1,13 @@
+[Unit]
+Description=BTS Early Framebuffer Splash
+DefaultDependencies=no
+After=local-fs.target
+Before=lightdm.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/dd if=/usr/local/share/bts/splash.raw of=/dev/fb0 bs=4096000 count=1 status=none
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

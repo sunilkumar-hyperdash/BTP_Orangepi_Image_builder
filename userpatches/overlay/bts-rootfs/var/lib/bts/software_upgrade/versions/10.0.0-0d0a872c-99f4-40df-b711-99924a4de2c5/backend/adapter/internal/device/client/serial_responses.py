@@ -1,0 +1,8 @@
+CURRENT_DATETIME_FETCHED = 'current_date_time_fetched'
+FW_VERSION_FETCHED = 'get_fw_version_fetched'
+NEW_READING = 'new_reading'
+ANSWER = 'answer'
+DEVICE_STATUS = 'device_status'
+FAIL_VALUE = 'fail'
+OK_VALUE = 'ok'
+PELTIER_FAN_SPEED_FETCHED = 'get_peltier_fan_speed_fetched'

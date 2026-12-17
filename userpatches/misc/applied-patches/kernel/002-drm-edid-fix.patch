@@ -1,0 +1,33 @@
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index 340da8257..4d46b3c77 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -2384,11 +2384,28 @@ static struct edid *_drm_do_get_edid(struct drm_connector *connector,
+ 	if (status == EDID_BLOCK_READ_FAIL)
+ 		goto fail;
+ 
++	/* === ADD PATCH HERE === */
++	if (status == EDID_BLOCK_OK && edid_extension_block_count(edid) > 0) {
++		u8 *raw_edid = (u8 *)edid;
++		/*
++		 * If extension count is reported > 0, override byte 0x7E to 0.
++		 * This forces the kernel to ignore corrupt extension blocks (Block 1)
++		 * and use valid Block 0 base modes only.
++		 */
++		/* If byte 0x7E has extensions, clear extension count to 0 */
++		if (raw_edid[0x7e] == 1) {
++			raw_edid[0x7e] = 0;   /* Clear extension count */
++			raw_edid[0x7f] += 1;  /* Adjust checksum byte so 8-bit sum remains valid */
++		}
++	}
++	/* ====================== */
++#if 0
+ 	/* FIXME: Clarify what a corrupt EDID actually means. */
+ 	if (status == EDID_BLOCK_OK || status == EDID_BLOCK_VERSION)
+ 		connector->edid_corrupt = false;
+ 	else
+ 		connector->edid_corrupt = true;
++#endif
+ 
+ 	if (!edid_block_status_valid(status, edid_block_tag(edid))) {
+ 		if (status == EDID_BLOCK_ZERO)

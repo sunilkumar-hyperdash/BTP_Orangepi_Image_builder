@@ -1,0 +1,98 @@
+[{
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.2,
+    "calibration": "STANDARD",
+    "constant": null,
+  "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 2,
+    "detection_limit": 0.016,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": null,
+    "id": "902dc420-1f41-4acd-8725-231092e8c218",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 8,
+    "measure_type": "DIFFERENTIAL",
+    "name": "B-HYDROXYBUTYRATE",
+    "normal_maximum_value": 0.27,
+    "normal_minimum_value": 0.02,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 560,
+    "reference_reading_wavelength": null,
+    "sample_units": "mmol/L",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  }
+]

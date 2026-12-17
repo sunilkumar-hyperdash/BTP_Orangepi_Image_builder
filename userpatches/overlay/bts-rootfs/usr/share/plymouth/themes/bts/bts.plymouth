@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=BTS
+Description=BTS Boot Splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/bts
+ScriptFile=/usr/share/plymouth/themes/bts/bts.script

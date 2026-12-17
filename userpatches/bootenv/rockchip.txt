@@ -1,0 +1,3 @@
+verbosity=1
+bootlogo=false
+extraargs=cma=128M video=HDMI-A-1:1280x800@60,e

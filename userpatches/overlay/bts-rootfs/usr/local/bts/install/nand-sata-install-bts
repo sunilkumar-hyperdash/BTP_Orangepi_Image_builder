@@ -1,0 +1,918 @@
+#!/bin/bash
+set -Eeuo pipefail
+
+# ============================================================
+# BTS Orange Pi 3B SD -> eMMC installer
+#
+# Source is detected dynamically from the running root FS.
+#
+# Typical source:
+#   /dev/mmcblk1p1   vfat   /boot
+#   /dev/mmcblk1p2   ext4   /
+#
+# Typical target:
+#   /dev/mmcblk0     eMMC
+#
+# Target layout:
+#
+#   0 - 16 MiB       reserved for Rockchip bootloader
+#   p1               1 GiB FAT32 /boot
+#   p2               remaining space ext4 /
+#
+# SPI:
+#   /dev/mtd0        16 MiB SPI NOR
+#   rkspi_loader.img is flashed after successful eMMC install.
+#
+# WARNING:
+#   This script ERASES the target eMMC.
+#   This script also updates the SPI bootloader.
+#
+# IMPORTANT:
+#   This script does NOT create dialogs.
+#   Progress is emitted as:
+#
+#       BTS_PROGRESS:<percent>:<message>
+#
+#   do_install.sh owns the user interface.
+# ============================================================
+
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
+LOG="/var/log/nand-sata-install.log"
+
+MNT="/mnt/bts-emmc-install"
+BOOT_MNT="${MNT}/boot"
+ROOT_MNT="${MNT}/root"
+
+BOOT_START_MIB=16
+BOOT_SIZE_MIB=1024
+ROOT_START_MIB=$((BOOT_START_MIB + BOOT_SIZE_MIB))
+
+SPI_MTD="/dev/mtd0"
+SPI_SYSFS="/sys/class/mtd/mtd0"
+EXPECTED_SPI_SIZE=16777216
+
+
+# ============================================================
+# LOGGING / PROGRESS
+# ============================================================
+
+mkdir -p "$(dirname "$LOG")"
+touch "$LOG"
+
+log()
+{
+    printf '[%s] %s\n' \
+        "$(date '+%Y-%m-%d %H:%M:%S')" \
+        "$*" >>"$LOG"
+}
+
+bts_progress()
+{
+    local percent="$1"
+    shift
+
+    printf 'BTS_PROGRESS:%s:%s\n' \
+        "$percent" "$*"
+}
+
+die()
+{
+    log "ERROR: $*"
+
+    printf 'ERROR: %s\n' "$*" >&2
+    printf 'See: %s\n' "$LOG" >&2
+
+    exit 1
+}
+
+
+# ============================================================
+# CLEANUP
+# ============================================================
+
+cleanup()
+{
+    set +e
+
+    sync
+
+    if mountpoint -q "$BOOT_MNT" 2>/dev/null; then
+        umount "$BOOT_MNT"
+    fi
+
+    if mountpoint -q "$ROOT_MNT" 2>/dev/null; then
+        umount "$ROOT_MNT"
+    fi
+}
+
+trap cleanup EXIT INT TERM
+
+
+# ============================================================
+# ROOT CHECK
+# ============================================================
+
+[[ "$EUID" -eq 0 ]] ||
+    die "Installer must be run as root."
+
+log ""
+log "============================================================"
+log "BTS eMMC INSTALLATION STARTED"
+log "============================================================"
+
+
+# ============================================================
+# REQUIRED COMMANDS
+# ============================================================
+
+bts_progress 21 "Checking installation tools..."
+
+REQUIRED_COMMANDS=(
+    parted
+    partprobe
+    udevadm
+    wipefs
+    mkfs.vfat
+    mkfs.ext4
+    rsync
+    blkid
+    mount
+    umount
+    mountpoint
+    findmnt
+    lsblk
+    sync
+    stat
+    sha256sum
+)
+
+for c in "${REQUIRED_COMMANDS[@]}"; do
+    command -v "$c" >/dev/null 2>&1 ||
+        die "Required command not found: $c"
+done
+
+
+# ============================================================
+# DETECT RUNNING SOURCE DEVICE
+# ============================================================
+
+bts_progress 22 "Detecting source SD card..."
+
+ROOT_SOURCE="$(findmnt -n -o SOURCE / 2>/dev/null || true)"
+
+[[ -n "$ROOT_SOURCE" ]] ||
+    die "Cannot determine running root filesystem."
+
+ROOT_PART="$(readlink -f "$ROOT_SOURCE")"
+
+BOOT_SOURCE="$(findmnt -n -o SOURCE /boot 2>/dev/null || true)"
+
+if [[ -n "$BOOT_SOURCE" ]]; then
+    BOOT_PART="$(readlink -f "$BOOT_SOURCE")"
+else
+    BOOT_PART=""
+fi
+
+ROOT_PK="$(lsblk -no PKNAME "$ROOT_PART" 2>/dev/null | head -1)"
+
+[[ -n "$ROOT_PK" ]] ||
+    die "Cannot determine parent device of $ROOT_PART."
+
+SOURCE_DEV="/dev/${ROOT_PK}"
+
+log "Root source       : $ROOT_SOURCE"
+log "Root partition    : $ROOT_PART"
+log "Boot source       : ${BOOT_SOURCE:-none}"
+log "Boot partition    : ${BOOT_PART:-none}"
+log "Source device     : $SOURCE_DEV"
+
+[[ -b "$SOURCE_DEV" ]] ||
+    die "Source device does not exist: $SOURCE_DEV"
+
+
+# ============================================================
+# VERIFY /boot
+# ============================================================
+
+if [[ -z "$BOOT_PART" ]]; then
+    die "/boot is not mounted as a separate filesystem."
+fi
+
+[[ -b "$BOOT_PART" ]] ||
+    die "Boot partition does not exist: $BOOT_PART"
+
+
+# ============================================================
+# DETECT eMMC
+# ============================================================
+
+bts_progress 23 "Detecting target eMMC..."
+
+TARGET=""
+
+for d in /dev/mmcblk[0-9]; do
+
+    [[ -b "$d" ]] || continue
+
+    # Never overwrite running SD.
+    [[ "$d" == "$SOURCE_DEV" ]] && continue
+
+    # eMMC exposes boot0 and boot1.
+    if [[ -b "${d}boot0" && -b "${d}boot1" ]]; then
+        TARGET="$d"
+        break
+    fi
+done
+
+[[ -n "$TARGET" ]] ||
+    die "No target eMMC device found."
+
+[[ "$TARGET" != "$SOURCE_DEV" ]] ||
+    die "Refusing to overwrite running source device."
+
+P1="${TARGET}p1"
+P2="${TARGET}p2"
+
+log "Target eMMC       : $TARGET"
+log "Target boot       : $P1"
+log "Target root       : $P2"
+
+bts_progress 24 "Target eMMC detected: $TARGET"
+
+
+# ============================================================
+# LOAD ORANGE PI U-BOOT INSTALLER
+# ============================================================
+
+[[ -f /usr/lib/u-boot/platform_install.sh ]] ||
+    die "Missing /usr/lib/u-boot/platform_install.sh"
+
+# shellcheck disable=SC1091
+source /usr/lib/u-boot/platform_install.sh
+
+[[ "$(type -t write_uboot_platform || true)" == "function" ]] ||
+    die "write_uboot_platform is unavailable."
+
+[[ -n "${DIR:-}" && -d "$DIR" ]] ||
+    die "U-Boot image directory is invalid: ${DIR:-unset}"
+
+log "U-Boot directory  : $DIR"
+
+
+# ============================================================
+# LOCATE SPI U-BOOT IMAGE
+# ============================================================
+
+bts_progress 25 "Checking U-Boot images..."
+
+SPI_UBOOT_IMAGE=""
+
+# First use the same U-Boot directory selected by
+# platform_install.sh.
+if [[ -f "$DIR/rkspi_loader.img" ]]; then
+
+    SPI_UBOOT_IMAGE="$DIR/rkspi_loader.img"
+
+else
+
+    # Fallback: locate it in the installed /usr/lib U-Boot tree.
+    mapfile -t SPI_IMAGES < <(
+        find /usr/lib \
+            -type f \
+            -name 'rkspi_loader.img' \
+            -print 2>/dev/null
+    )
+
+    if (( ${#SPI_IMAGES[@]} == 1 )); then
+        SPI_UBOOT_IMAGE="${SPI_IMAGES[0]}"
+
+    elif (( ${#SPI_IMAGES[@]} == 0 )); then
+        die "rkspi_loader.img not found under $DIR or /usr/lib."
+
+    else
+        log "Multiple rkspi_loader.img files found:"
+        printf '%s\n' "${SPI_IMAGES[@]}" >>"$LOG"
+
+        die "Multiple rkspi_loader.img files found; refusing to guess."
+    fi
+
+fi
+
+[[ -s "$SPI_UBOOT_IMAGE" ]] ||
+    die "SPI U-Boot image is missing or empty: $SPI_UBOOT_IMAGE"
+
+log "SPI U-Boot image  : $SPI_UBOOT_IMAGE"
+log "SPI U-Boot SHA256 : $(sha256sum "$SPI_UBOOT_IMAGE" | awk '{print $1}')"
+
+
+# ============================================================
+# UNMOUNT OLD TARGET PARTITIONS
+# ============================================================
+
+bts_progress 26 "Preparing eMMC..."
+
+log "Unmounting existing target partitions."
+
+for p in "${TARGET}"p*; do
+    [[ -b "$p" ]] || continue
+    umount "$p" 2>/dev/null || true
+done
+
+
+# ============================================================
+# CREATE PARTITION TABLE
+# ============================================================
+
+bts_progress 27 "Creating eMMC partition table..."
+
+log "Erasing old filesystem signatures."
+
+wipefs -a "$TARGET" >>"$LOG" 2>&1 || true
+
+log "Creating MBR partition table."
+
+parted -s "$TARGET" mklabel msdos >>"$LOG" 2>&1
+
+log "Creating FAT32 boot partition."
+
+parted -s "$TARGET" \
+    mkpart primary fat32 \
+    "${BOOT_START_MIB}MiB" \
+    "${ROOT_START_MIB}MiB" \
+    >>"$LOG" 2>&1
+
+parted -s "$TARGET" \
+    set 1 boot on \
+    >>"$LOG" 2>&1
+
+log "Creating ext4 root partition."
+
+parted -s "$TARGET" \
+    mkpart primary ext4 \
+    "${ROOT_START_MIB}MiB" \
+    100% \
+    >>"$LOG" 2>&1
+
+sync
+
+partprobe "$TARGET" >>"$LOG" 2>&1 || true
+udevadm settle || true
+
+
+# ============================================================
+# WAIT FOR PARTITIONS
+# ============================================================
+
+bts_progress 29 "Waiting for eMMC partitions..."
+
+for i in $(seq 1 20); do
+
+    if [[ -b "$P1" && -b "$P2" ]]; then
+        break
+    fi
+
+    partprobe "$TARGET" >>"$LOG" 2>&1 || true
+    udevadm settle || true
+
+    sleep 1
+done
+
+[[ -b "$P1" ]] ||
+    die "$P1 was not created."
+
+[[ -b "$P2" ]] ||
+    die "$P2 was not created."
+
+log "Target partition table:"
+
+parted -s "$TARGET" unit MiB print >>"$LOG" 2>&1
+
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS \
+    "$TARGET" >>"$LOG" 2>&1
+
+
+# ============================================================
+# FORMAT FILESYSTEMS
+# ============================================================
+
+bts_progress 30 "Formatting boot filesystem..."
+
+wipefs -a "$P1" >>"$LOG" 2>&1 || true
+
+mkfs.vfat \
+    -F 32 \
+    -n BOOT \
+    "$P1" \
+    >>"$LOG" 2>&1
+
+bts_progress 32 "Formatting root filesystem..."
+
+wipefs -a "$P2" >>"$LOG" 2>&1 || true
+
+mkfs.ext4 \
+    -F \
+    -L rootfs \
+    "$P2" \
+    >>"$LOG" 2>&1
+
+sync
+udevadm settle || true
+
+
+# ============================================================
+# VERIFY FILESYSTEM TYPES
+# ============================================================
+
+BOOT_TYPE="$(blkid -s TYPE -o value "$P1" || true)"
+ROOT_TYPE="$(blkid -s TYPE -o value "$P2" || true)"
+
+[[ "$BOOT_TYPE" == "vfat" ]] ||
+    die "$P1 is not FAT32/vfat. Found: ${BOOT_TYPE:-none}"
+
+[[ "$ROOT_TYPE" == "ext4" ]] ||
+    die "$P2 is not ext4. Found: ${ROOT_TYPE:-none}"
+
+BOOT_UUID="$(blkid -s UUID -o value "$P1" || true)"
+ROOT_UUID="$(blkid -s UUID -o value "$P2" || true)"
+
+[[ -n "$BOOT_UUID" ]] ||
+    die "Could not determine boot filesystem UUID."
+
+[[ -n "$ROOT_UUID" ]] ||
+    die "Could not determine root filesystem UUID."
+
+log "Boot UUID         : $BOOT_UUID"
+log "Root UUID         : $ROOT_UUID"
+
+
+# ============================================================
+# MOUNT NEW FILESYSTEMS
+# ============================================================
+
+bts_progress 35 "Mounting new eMMC filesystems..."
+
+mkdir -p "$ROOT_MNT"
+mkdir -p "$BOOT_MNT"
+
+mount "$P2" "$ROOT_MNT"
+
+mkdir -p "$ROOT_MNT/boot"
+
+mount "$P1" "$BOOT_MNT"
+
+# ============================================================
+# COPY ROOT FILESYSTEM
+# ============================================================
+
+bts_progress 40 "Copying BTS system files..."
+
+log "Starting root filesystem rsync."
+
+EXCLUDES=(
+    --exclude=/dev/*
+    --exclude=/proc/*
+    --exclude=/sys/*
+    --exclude=/media/*
+    --exclude=/mnt/*
+    --exclude=/run/*
+    --exclude=/tmp/*
+    --exclude=/ddbr/*
+    --exclude=/boot/*
+    --exclude=/var/log.hdd/*
+)
+
+# ------------------------------------------------------------
+# Run rsync with overall progress.
+#
+# rsync 0-100% is mapped to BTS installer 40-58%.
+# Example:
+#   rsync   0% -> BTS 40%
+#   rsync  25% -> BTS 44%
+#   rsync  50% -> BTS 49%
+#   rsync  75% -> BTS 53%
+#   rsync 100% -> BTS 58%
+# ------------------------------------------------------------
+
+RSYNC_PROGRESS_FILE="/tmp/bts-rsync-progress.$$"
+
+rm -f "$RSYNC_PROGRESS_FILE"
+
+set +e
+
+rsync \
+    -aHAXx \
+    --numeric-ids \
+    --delete \
+    --info=progress2 \
+    "${EXCLUDES[@]}" \
+    / \
+    "$ROOT_MNT/" \
+    >"$RSYNC_PROGRESS_FILE" \
+    2>>"$LOG" &
+
+RSYNC_PID=$!
+
+LAST_BTS_PERCENT=40
+LAST_RSYNC_PERCENT=-1
+
+# ------------------------------------------------------------
+# Monitor rsync while it is running
+# ------------------------------------------------------------
+
+while kill -0 "$RSYNC_PID" 2>/dev/null
+do
+    # progress2 normally uses carriage-return updates.
+    # Convert CR -> LF and get the latest percentage.
+    RSYNC_PERCENT=$(
+        tr '\r' '\n' < "$RSYNC_PROGRESS_FILE" 2>/dev/null |
+        grep -oE '[0-9]{1,3}%' |
+        tail -1 |
+        tr -d '%'
+    )
+
+    if [[ "$RSYNC_PERCENT" =~ ^[0-9]+$ ]]; then
+
+        # Protect against unexpected values
+        if [ "$RSYNC_PERCENT" -gt 100 ]; then
+            RSYNC_PERCENT=100
+        fi
+
+        # Convert rsync 0-100 to BTS 40-58
+        BTS_PERCENT=$((40 + (RSYNC_PERCENT * 18 / 100)))
+
+        # Don't send the same BTS percentage repeatedly
+        if [ "$BTS_PERCENT" -gt "$LAST_BTS_PERCENT" ]; then
+
+            LAST_BTS_PERCENT="$BTS_PERCENT"
+
+            bts_progress \
+                "$BTS_PERCENT" \
+                "Copying BTS system files... ${RSYNC_PERCENT}%"
+
+        fi
+    fi
+
+    sleep 1
+done
+
+
+# ------------------------------------------------------------
+# Collect rsync exit status
+# ------------------------------------------------------------
+
+wait "$RSYNC_PID"
+RSYNC_RC=$?
+
+set -e
+
+
+# ------------------------------------------------------------
+# Save rsync output to main log
+# ------------------------------------------------------------
+
+if [ -f "$RSYNC_PROGRESS_FILE" ]; then
+
+    tr '\r' '\n' < "$RSYNC_PROGRESS_FILE" >>"$LOG" 2>/dev/null || true
+
+    rm -f "$RSYNC_PROGRESS_FILE"
+
+fi
+
+
+# ------------------------------------------------------------
+# Check rsync result
+# ------------------------------------------------------------
+
+if [ "$RSYNC_RC" -ne 0 ]; then
+    die "Root filesystem copy failed (rsync exit code $RSYNC_RC)."
+fi
+
+
+bts_progress 58 "BTS system files copied."
+
+log "Root filesystem copy completed."
+
+# ============================================================
+# SET BTS APPLICATION MODE ON TARGET
+# ============================================================
+
+log "Setting BTS application mode on target eMMC."
+
+mkdir -p "$ROOT_MNT/var/lib/bts" || \
+    die "Failed to create BTS state directory on target."
+
+# Remove installer-mode marker
+rm -f "$ROOT_MNT/var/lib/bts/install"
+
+# Create application-mode marker
+touch "$ROOT_MNT/var/lib/bts/app" || \
+    die "Failed to create BTS application marker."
+
+chmod 644 "$ROOT_MNT/var/lib/bts/app"
+
+log "BTS application mode enabled on target."
+
+# ============================================================
+# COPY BOOT FILESYSTEM
+# ============================================================
+
+bts_progress 60 "Copying boot files..."
+
+log "Copying /boot filesystem."
+
+if ! rsync \
+    -aHAX \
+    --numeric-ids \
+    --delete \
+    /boot/ \
+    "$BOOT_MNT/" \
+    >>"$LOG" 2>&1
+then
+    die "Boot filesystem copy failed."
+fi
+
+
+# ============================================================
+# CONFIGURE INSTALLED SYSTEM
+# ============================================================
+
+bts_progress 63 "Configuring installed system..."
+
+log "Writing target /etc/fstab."
+
+mkdir -p "$ROOT_MNT/etc"
+
+cat >"$ROOT_MNT/etc/fstab" <<EOF
+# <file system>     <mount point>  <type>  <options>                            <dump> <pass>
+UUID=$ROOT_UUID     /              ext4    defaults,noatime,errors=remount-ro   0      1
+UUID=$BOOT_UUID     /boot          vfat    defaults                              0      2
+tmpfs               /tmp           tmpfs   defaults,nosuid                       0      0
+EOF
+
+# Preserve swap configuration if source has one.
+grep -E \
+    '^[^#].+[[:space:]]swap[[:space:]]' \
+    /etc/fstab \
+    2>/dev/null \
+    >>"$ROOT_MNT/etc/fstab" || true
+
+
+# ============================================================
+# UPDATE orangepiEnv.txt
+# ============================================================
+
+log "Updating Orange Pi boot configuration."
+
+if [[ -f "$BOOT_MNT/orangepiEnv.txt" ]]; then
+
+    if grep -q '^rootdev=' "$BOOT_MNT/orangepiEnv.txt"; then
+
+        sed -i \
+            "s|^rootdev=.*|rootdev=UUID=$ROOT_UUID|" \
+            "$BOOT_MNT/orangepiEnv.txt"
+
+    else
+
+        echo "rootdev=UUID=$ROOT_UUID" \
+            >>"$BOOT_MNT/orangepiEnv.txt"
+
+    fi
+
+    if grep -q '^rootfstype=' "$BOOT_MNT/orangepiEnv.txt"; then
+
+        sed -i \
+            's|^rootfstype=.*|rootfstype=ext4|' \
+            "$BOOT_MNT/orangepiEnv.txt"
+
+    else
+
+        echo "rootfstype=ext4" \
+            >>"$BOOT_MNT/orangepiEnv.txt"
+
+    fi
+
+else
+    log "WARNING: orangepiEnv.txt not found."
+fi
+
+
+# ============================================================
+# UPDATE boot.cmd / boot.scr
+# ============================================================
+
+if [[ -f "$BOOT_MNT/boot.cmd" ]]; then
+
+    log "Updating boot.cmd."
+
+    sed -i -E \
+        "s|setenv rootdev .*|setenv rootdev UUID=$ROOT_UUID|" \
+        "$BOOT_MNT/boot.cmd" || true
+
+    if command -v mkimage >/dev/null 2>&1; then
+
+        log "Regenerating boot.scr."
+
+        mkimage \
+            -C none \
+            -A arm \
+            -T script \
+            -d "$BOOT_MNT/boot.cmd" \
+            "$BOOT_MNT/boot.scr" \
+            >>"$LOG" 2>&1
+
+    else
+        log "WARNING: mkimage not installed; boot.scr not regenerated."
+    fi
+fi
+
+
+# ============================================================
+# SYNC BEFORE eMMC BOOTLOADER
+# ============================================================
+
+bts_progress 65 "Synchronizing installed system..."
+
+sync
+
+
+# ============================================================
+# WRITE ROCKCHIP BOOTLOADER TO eMMC
+# ============================================================
+
+bts_progress 66 "Writing eMMC bootloader..."
+
+log "Writing Rockchip bootloader to $TARGET."
+
+# platform_install.sh writes:
+#
+# loader -> sector 64
+# U-Boot -> sector 16384
+#
+# First filesystem starts at 16 MiB / sector 32768.
+
+if ! write_uboot_platform "$DIR" "$TARGET" >>"$LOG" 2>&1; then
+    die "Failed to write Rockchip bootloader to eMMC."
+fi
+
+sync
+
+# ============================================================
+# MARK TARGET AS BTS APPLICATION SYSTEM
+# ============================================================
+
+bts_progress 68 "Finalizing BTS installation..."
+
+log "Setting target eMMC to BTS application mode."
+
+# ROOT_MNT is still mounted here
+mkdir -p "$ROOT_MNT/var/lib/bts" || \
+    die "Failed to create BTS state directory on target."
+
+# Remove installer-mode marker from target
+rm -f "$ROOT_MNT/var/lib/bts/install"
+
+# Create application-mode marker on target
+touch "$ROOT_MNT/var/lib/bts/app" || \
+    die "Failed to create BTS application marker."
+
+chmod 644 "$ROOT_MNT/var/lib/bts/app" || \
+    die "Failed to set BTS application marker permissions."
+
+sync
+
+log "BTS application mode enabled on target."
+
+
+# ============================================================
+# UNMOUNT TARGET
+# ============================================================
+
+bts_progress 69 "Verifying eMMC installation..."
+
+log "Unmounting target filesystems."
+
+umount "$BOOT_MNT"
+umount "$ROOT_MNT"
+
+
+# ============================================================
+# FILESYSTEM VERIFICATION
+# ============================================================
+
+log "Checking FAT32 filesystem."
+
+if command -v fsck.vfat >/dev/null 2>&1; then
+
+    fsck.vfat \
+        -n \
+        "$P1" \
+        >>"$LOG" 2>&1 ||
+        die "FAT32 boot filesystem verification failed."
+fi
+
+log "Checking ext4 filesystem."
+
+e2fsck \
+    -f \
+    -n \
+    "$P2" \
+    >>"$LOG" 2>&1 ||
+    die "ext4 root filesystem verification failed."
+
+
+# ============================================================
+# VERIFY SPI FLASH
+# ============================================================
+
+bts_progress 70 "Checking SPI bootloader..."
+
+[[ -c "$SPI_MTD" ]] ||
+    die "SPI flash device $SPI_MTD not found."
+
+[[ -r "$SPI_SYSFS/size" ]] ||
+    die "Cannot determine SPI flash size."
+
+SPI_SIZE="$(cat "$SPI_SYSFS/size")"
+
+[[ "$SPI_SIZE" =~ ^[0-9]+$ ]] ||
+    die "Invalid SPI flash size: $SPI_SIZE"
+
+if [[ "$SPI_SIZE" -ne "$EXPECTED_SPI_SIZE" ]]; then
+    die "Unexpected SPI size: $SPI_SIZE bytes; expected $EXPECTED_SPI_SIZE."
+fi
+
+SPI_IMAGE_SIZE="$(stat -c '%s' "$SPI_UBOOT_IMAGE")"
+
+[[ "$SPI_IMAGE_SIZE" =~ ^[0-9]+$ ]] ||
+    die "Cannot determine rkspi_loader.img size."
+
+if (( SPI_IMAGE_SIZE > SPI_SIZE )); then
+    die "rkspi_loader.img ($SPI_IMAGE_SIZE bytes) is larger than SPI ($SPI_SIZE bytes)."
+fi
+
+log "SPI device        : $SPI_MTD"
+log "SPI size          : $SPI_SIZE"
+log "SPI image         : $SPI_UBOOT_IMAGE"
+log "SPI image size    : $SPI_IMAGE_SIZE"
+
+
+# ============================================================
+# FLASH SPI U-BOOT
+# ============================================================
+
+bts_progress 72 "Writing U-Boot to SPI flash..."
+
+log "Starting SPI U-Boot flash."
+
+if command -v flashcp >/dev/null 2>&1; then
+
+    log "Using flashcp."
+
+    if ! flashcp \
+        -v \
+        "$SPI_UBOOT_IMAGE" \
+        "$SPI_MTD" \
+        >>"$LOG" 2>&1
+    then
+        die "SPI U-Boot flash failed."
+    fi
+
+else
+
+    die "flashcp is not installed. Install mtd-utils in the BTS image."
+fi
+
+sync
+
+log "SPI U-Boot flash completed."
+
+
+# ============================================================
+# SUCCESS
+# ============================================================
+
+bts_progress 74 "Installation completed."
+
+sync
+
+# Filesystems are already unmounted.
+trap - EXIT INT TERM
+
+log ""
+log "============================================================"
+log "BTS INSTALLATION COMPLETED SUCCESSFULLY"
+log "Target eMMC : $TARGET"
+log "Boot        : $P1"
+log "Boot UUID   : $BOOT_UUID"
+log "Root        : $P2"
+log "Root UUID   : $ROOT_UUID"
+log "SPI         : $SPI_MTD"
+log "SPI U-Boot  : $SPI_UBOOT_IMAGE"
+log "============================================================"
+log ""
+
+exit 0

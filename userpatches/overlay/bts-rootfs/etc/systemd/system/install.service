@@ -1,0 +1,19 @@
+[Unit]
+Description=BTS Install System
+After=lightdm.service
+Requires=lightdm.service
+ConditionPathExists=/var/lib/bts/install
+Conflicts=kiosk.service
+
+[Service]
+Type=simple
+User=root
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/var/run/lightdm/root/:0
+
+ExecStartPre=/usr/local/bin/wait-for-bts-x.sh
+ExecStart=/usr/local/bts/install/install.sh
+Restart=no
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,6 @@
+from typing import Union
+
+from domain.reading.bi_chromatic_light_reading import BiChromaticLightReading
+from domain.reading.mono_chromatic_light_reading import MonoChromaticLightReading
+
+LightReading = Union[MonoChromaticLightReading, BiChromaticLightReading]

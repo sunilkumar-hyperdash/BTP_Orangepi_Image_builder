@@ -1,0 +1,16 @@
+version: "3.7"
+
+services:
+  btsdocker:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8080:8080"
+    environment:
+      - PYTHONUNBUFFERED=1;
+      - REPOSITORIES=sql;
+      - DATABASE_URL=file:./bts.db;
+      - ENABLE_DEBUG_LOGS=True;
+      - LOAD_FIXTURES_DEVELOPMENT=True
+    command: python -m apps.api

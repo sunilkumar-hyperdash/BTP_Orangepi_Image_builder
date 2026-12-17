@@ -1,0 +1,19 @@
+services:
+  bts_local_docker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app
+    ports:
+      - "8080:8080"
+    networks:
+      - biosystems_bts_local
+networks:
+  biosystems_bts_local:
+    driver: bridge
+    name: biosystems_bts_local
+
+

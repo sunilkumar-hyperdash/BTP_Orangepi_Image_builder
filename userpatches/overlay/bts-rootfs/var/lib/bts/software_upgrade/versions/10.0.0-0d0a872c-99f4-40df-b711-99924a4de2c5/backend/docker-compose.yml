@@ -1,0 +1,12 @@
+version: "3.7"
+
+services:
+  btsdocker:
+    image: bts:latest
+    entrypoint: pipenv run start_api
+    volumes:
+      - .:/app
+    ports:
+      - "0.0.0.0:8080:8080"
+    expose:
+      - "8080"

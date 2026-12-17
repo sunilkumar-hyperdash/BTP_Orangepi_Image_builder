@@ -1,0 +1,63 @@
+diff --git a/arch/arm/dts/rk3566-orangepi-3b.dts b/arch/arm/dts/rk3566-orangepi-3b.dts
+index a510b337..e1175400 100644
+--- a/arch/arm/dts/rk3566-orangepi-3b.dts
++++ b/arch/arm/dts/rk3566-orangepi-3b.dts
+@@ -176,8 +176,10 @@
+ 	status = "okay";
+ };
+ 
+-&uart2 {
+-	status = "okay";
++&uart7 {
++        pinctrl-names = "default";
++        pinctrl-0 = <&uart7m2_xfer>;
++        status = "okay";
+ };
+ 
+ &gpu {
+diff --git a/arch/arm/dts/rk3568-u-boot.dtsi b/arch/arm/dts/rk3568-u-boot.dtsi
+index 814e1fbd..28e58eba 100644
+--- a/arch/arm/dts/rk3568-u-boot.dtsi
++++ b/arch/arm/dts/rk3568-u-boot.dtsi
+@@ -14,7 +14,7 @@
+ 	};
+ 
+ 	chosen {
+-		stdout-path = &uart2;
++		stdout-path = &uart7;
+ 		u-boot,spl-boot-order = &sdmmc0, &sdhci, &nandc0, &spi_nand, &spi_nor;
+ 	};
+ };
+@@ -28,7 +28,7 @@
+ 	u-boot,dm-pre-reloc;
+ };
+ 
+-&uart2 {
++&uart7 {
+ 	clock-frequency = <24000000>;
+ 	u-boot,dm-spl;
+ 	/delete-property/ pinctrl-names;
+diff --git a/configs/orangepi-3b-rk3566_defconfig b/configs/orangepi-3b-rk3566_defconfig
+index 8cfa8017..bb4cfc9e 100644
+--- a/configs/orangepi-3b-rk3566_defconfig
++++ b/configs/orangepi-3b-rk3566_defconfig
+@@ -67,6 +67,7 @@ CONFIG_CMD_GPT=y
+ # CONFIG_CMD_LOADS is not set
+ CONFIG_CMD_BOOT_ANDROID=y
+ CONFIG_CMD_BOOT_ROCKCHIP=y
++CONFIG_ROCKCHIP_USB_BOOT=y
+ CONFIG_CMD_MMC=y
+ CONFIG_CMD_MTD=y
+ CONFIG_CMD_NAND=y
+@@ -166,8 +167,10 @@ CONFIG_ROCKCHIP_TPL_INIT_DRAM_TYPE=0
+ CONFIG_DM_RESET=y
+ CONFIG_SPL_DM_RESET=y
+ CONFIG_SPL_RESET_ROCKCHIP=y
++# CONFIG_ROCKCHIP_PRELOADER_SERIAL is not set
++CONFIG_ROCKCHIP_UART_MUX_SEL_M=2
+ CONFIG_BAUDRATE=1500000
+-CONFIG_DEBUG_UART_BASE=0xFE660000
++CONFIG_DEBUG_UART_BASE=0xFE6B0000
+ CONFIG_DEBUG_UART_CLOCK=24000000
+ CONFIG_DEBUG_UART_SHIFT=2
+ CONFIG_ROCKCHIP_SFC=y

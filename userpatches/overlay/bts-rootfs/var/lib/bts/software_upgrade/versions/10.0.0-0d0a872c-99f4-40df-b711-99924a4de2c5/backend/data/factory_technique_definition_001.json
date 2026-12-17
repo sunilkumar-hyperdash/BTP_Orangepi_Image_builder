@@ -1,0 +1,1178 @@
+[
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.2,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 11,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": null,
+    "id": "21470ede-b70c-4a9d-a063-c3b93648a3f7",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 500.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "COPPER SERUM",
+    "normal_maximum_value": 140.0,
+    "normal_minimum_value": 70.0,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 600,
+    "reference_reading_wavelength": null,
+    "sample_units": "ug/dL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 0.8
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.2,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 2.08,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": null,
+    "id": "1b327c91-823c-4257-b471-384a85f36a13",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 500.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "COPPER URINE",
+    "normal_maximum_value": 60,
+    "normal_minimum_value": 0,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 600,
+    "reference_reading_wavelength": null,
+    "sample_units": "ug/dL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 0.8
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.3,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 6.0,
+    "dilution_factor": 16.0,
+    "factor": null,
+    "factor_range": null,
+    "id": "7f21e5ab-8dbe-42c7-89f2-595f10b4d85d",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 500.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "HAPTOGLOBIN",
+    "normal_maximum_value": 200.0,
+    "normal_minimum_value": 30.0,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "BICHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 340,
+    "reference_reading_wavelength": 670,
+    "sample_units": "mg/dL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "DISABLED",
+    "blank_upper_limit": 0.4,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 61.0,
+    "dilution_factor": 10.0,
+    "factor": null,
+    "factor_range": null,
+    "id": "169ea98a-e233-48bc-9656-e930d523e91c",
+    "incubation_time": 60,
+    "initial_absorbance": null,
+    "linearity_limit": 4000.0,
+    "measure_type": "KINETIC",
+    "name": "G6PDH",
+    "normal_maximum_value": null,
+    "normal_minimum_value": null,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 180,
+    "reading_wavelength": 340,
+    "reference_reading_wavelength": null,
+    "sample_units": "U/L",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "DISABLED",
+    "blank_upper_limit": 0.8,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 5.0,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "1500",
+      "upper_limit": "4000"
+    },
+    "id": "aa33ff62-ef61-4f59-b518-c0df3810f53b",
+    "incubation_time": 180,
+    "initial_absorbance": null,
+    "linearity_limit": 250.0,
+    "measure_type": "KINETIC",
+    "name": "LIPASE DGGR",
+    "normal_maximum_value": 60.0,
+    "normal_minimum_value": 13.0,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 180,
+    "reading_wavelength": 560,
+    "reference_reading_wavelength": null,
+    "sample_units": "U/L",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "DISABLED",
+    "blank_upper_limit": 0.3,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 2.1,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": null,
+    "id": "155199ac-e172-4a62-ac3f-8a5c8f34d89d",
+    "incubation_time": 60,
+    "initial_absorbance": null,
+    "linearity_limit": 80.0,
+    "measure_type": "KINETIC",
+    "name": "ALPHA-GLUCOSIDASE",
+    "normal_maximum_value": null,
+    "normal_minimum_value": 6.35,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 600,
+    "reading_wavelength": 505,
+    "reference_reading_wavelength": null,
+    "sample_units": "mIU/mL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.4,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 0.06,
+    "dilution_factor": 1,
+    "factor": null,
+    "factor_range": null,
+    "id": "f17599b6-3d81-458e-ae13-4970c0a2ec5c",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 4.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "NON-ESTERIFIED FATTY ACIDS",
+    "normal_maximum_value": 0.89,
+    "normal_minimum_value": 0.28,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 560,
+    "reference_reading_wavelength": null,
+    "sample_units": "mmol/L",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.1,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 1.9,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "200",
+      "upper_limit": "600"
+    },
+    "id": "0be98e2b-bf0c-4dd5-8e60-8438df4d5a6f",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 180.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "CHOLESTEROL HDL DIRECT TOOS",
+    "normal_maximum_value": null,
+    "normal_minimum_value": 60,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 535,
+    "reference_reading_wavelength": null,
+    "sample_units": "mg/dL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.1,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 0,
+    "detection_limit": 0.28,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "400",
+      "upper_limit": "800"
+    },
+    "id": "694dff40-d076-4e59-8576-2ca50348aa7b",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 990.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "CHOLESTEROL LDL DIRECT TOOS",
+    "normal_maximum_value": 100.0,
+    "normal_minimum_value": 0.0,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 535,
+    "reference_reading_wavelength": null,
+    "sample_units": "mg/dL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "DISABLED",
+    "blank_upper_limit": 1.5,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 2,
+    "detection_limit": 0.39,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": null,
+    "id": "e881d853-96b3-4d3d-a2be-0a1706a2378b",
+    "incubation_time": 10,
+    "initial_absorbance": null,
+    "linearity_limit": 6.0,
+    "measure_type": "FIXED_TIME",
+    "name": "D-DIMER",
+    "normal_maximum_value": 5.0,
+    "normal_minimum_value": 0.0,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 300,
+    "reading_wavelength": 560,
+    "reference_reading_wavelength": null,
+    "sample_units": "ug/mL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.3,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 0,
+    "detection_limit": 7.76,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "220",
+      "upper_limit": "350"
+    },
+    "id": "20578276-95a6-42e0-aaf2-0ded48ea9f17",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 800.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "GLUCOSE HK URINE",
+    "normal_maximum_value": 15.0,
+    "normal_minimum_value": 1,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 340,
+    "reference_reading_wavelength": null,
+    "sample_units": "mg/dL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": 100.0,
+        "enabled": "ENABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.3,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 0,
+    "detection_limit": 0.6,
+    "dilution_factor": 120,
+    "factor": null,
+    "factor_range": null,
+    "id": "33d58c6c-f7ad-45a0-b98a-141f34f5497e",
+    "incubation_time": 0,
+    "initial_absorbance": null,
+    "linearity_limit": 800.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": "CERULOPLASMIN",
+    "normal_maximum_value": 60,
+    "normal_minimum_value": 20,
+    "quality_control_definition": [
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 1,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 340,
+    "reference_reading_wavelength": null,
+    "sample_units": "mg/dL",
+    "sample_volume": 400,
+    "stabilization_time": 5,
+    "standard_calibration_points": [
+      {
+        "concentration": 100.0,
+        "enabled": "ENABLED",
+        "lot": null,
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "MODULE_NAME": "FIRMWARE_LOG",
+    "LOG_FILE_PATH": "logs/firmware.err.log",
+    "LOG_LEVEL": "DEBUG",
+    "ROTATION_MAX_SIZE_MB": 15,
+    "BACKUP_FILES_COUNT": 5,
+    "ROTATION_TYPE": "ROTATION_BY_MAX_SIZE",
+    "PERIODICITY": 1,
+    "FILTERS": [],
+    "LOG_MESSAGE_TIMEOUT": 5,
+    "LOG_MESSAGE_COUNT": 1
+  },
+  {
+    "MODULE_NAME": "EFFECTS_LOG",
+    "LOG_FILE_PATH": "logs/effects.log",
+    "LOG_LEVEL": "DEBUG",
+    "ROTATION_MAX_SIZE_MB": 15,
+    "BACKUP_FILES_COUNT": 5,
+    "ROTATION_TYPE": "ROTATION_BY_MAX_SIZE",
+    "PERIODICITY": 1,
+    "FILTERS": [],
+    "LOG_MESSAGE_TIMEOUT": 5,
+    "LOG_MESSAGE_COUNT": 1
+  },
+  {
+    "MODULE_NAME": "ABSORBANCE_LOG",
+    "LOG_FILE_PATH": "logs/absorbance.log",
+    "LOG_LEVEL": "DEBUG",
+    "ROTATION_MAX_SIZE_MB": 15,
+    "BACKUP_FILES_COUNT": 5,
+    "ROTATION_TYPE": "ROTATION_BY_MAX_SIZE",
+    "PERIODICITY": 1,
+    "FILTERS": [],
+    "LOG_MESSAGE_TIMEOUT": 5,
+    "LOG_MESSAGE_COUNT": 1
+  }
+]

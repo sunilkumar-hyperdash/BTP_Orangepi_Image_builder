@@ -1,0 +1,5 @@
+-r requirements.txt
+coverage==5.5
+parameterized==0.8.1
+supervisor==4.2.2
+xenon==0.7.3

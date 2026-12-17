@@ -1,0 +1,76 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[[source]]
+url = "https://aws:$CODEARTIFACT_AUTH_TOKEN@biosystems-769628278187.d.codeartifact.eu-west-1.amazonaws.com/pypi/biosystems-feed/simple/"
+verify_ssl = true
+name = "biosystems"
+
+[scripts]
+test = "coverage run -m unittest"
+start_api_dev = "env PYTHONUNBUFFERED=1 ENABLE_DEBUG_LOGS=True python -m apps.api"
+start_api = "env PYTHONUNBUFFERED=1 REPOSITORIES=sql SYSTEM=real DEVICE=real PRINTER=real LISTEN=0.0.0.0 PRINTER_PATH=/dev/ttyS2 SERIAL_PATH=/dev/ttyACM0 ENV=production DUMP_DATA_AND_LOAD_FIXTURES_ON_START=True ENABLE_DEBUG_LOGS=False DATABASE_URL=file:///var/lib/bts/database/bts.db SOFTWARE_UPGRADE_BASE_DIR=/var/lib/bts/software_upgrade URL_FETCHER=real LOCAL_SOFTWARE_VERSION_CONTAINER=real RESETER_TO_FACTORY_DEFAULTS=real LOG_EFFECTS=True python -m apps.api"
+cli = "env PYTHONUNBUFFERED=1 REPOSITORIES=sql SYSTEM=real DEVICE=real PRINTER=real LISTEN=0.0.0.0 PRINTER_PATH=/dev/ttyS2 SERIAL_PATH=/dev/ttyACM0 ENV=production DUMP_DATA_AND_LOAD_FIXTURES_ON_START=True ENABLE_DEBUG_LOGS=False DATABASE_URL=file:///var/lib/bts/database/bts.db SOFTWARE_UPGRADE_BASE_DIR=/var/lib/bts/software_upgrade URL_FETCHER=real LOCAL_SOFTWARE_VERSION_CONTAINER=real RESETER_TO_FACTORY_DEFAULTS=real python -m apps.cli"
+supervisor_restart = "supervisorctl restart all"
+supervisor_start = "supervisord -c supervisord.dev.conf"
+supervisor_stop = "supervisorctl stop all"
+supervisor_nodaemon = "supervisord --nodaemon -c supervisord.dev.conf"
+supervisor_sighup = "supervisorctl signal HUP all"
+supervisor_kill = "supervisorctl signal SIGTERM all"
+outdated = "pip list -o"
+static_analysis = "bash -c 'echo CICLOMATIC COMPLEXITY;xenon -b B -m A -a A domain apps common apps ;echo CODE MAINTANABILITY;radon mi domain apps common apps -n B ;echo STATS; radon raw -s domain apps common apps|tail -n 12'"
+coverage_report = "bash -c 'coverage run -m unittest ; coverage report'"
+compile = "python3.7 -m compileall . -b"
+dark_counts = "env PYTHONUNBUFFERED=1 REPOSITORIES=sql SYSTEM=real DEVICE=real PRINTER=real LISTEN=0.0.0.0 PRINTER_PATH=/dev/ttyS2 SERIAL_PATH=/dev/ttyACM0 ENV=production DUMP_DATA_AND_LOAD_FIXTURES_ON_START=True ENABLE_DEBUG_LOGS=False DATABASE_URL=file:///var/lib/bts/database/bts.db SOFTWARE_UPGRADE_BASE_DIR=/var/lib/bts/software_upgrade URL_FETCHER=real LOCAL_SOFTWARE_VERSION_CONTAINER=real RESETER_TO_FACTORY_DEFAULTS=real python -m playground.dark_counts.dark_counts"
+
+
+[dev-packages]
+coverage = "==5.5"
+parameterized = "==0.8.1"
+supervisor = "==4.2.2"
+
+[packages]
+argcomplete = "==3.0.8"
+certifi = "==2022.12.7"
+click = "==8.1.3"
+coloredlogs = "==15.0.1"
+dacite = "==1.6.0"
+docopt = "==0.6.2"
+eventlet = "==0.31.0"
+flask = "==2.2.3"
+flask_socketio = "==5.3.3"
+flask_injector = "==0.12.3"
+flask-cors = "==3.0.10"
+future = "==0.18.3"
+greenlet = "==2.0.2"
+importlib-metadata = "==6.6.0"
+injector = "==0.20.1"
+jinja2 = "==3.1.2"
+markupsafe = "==2.1.2"
+netifaces = "==0.11.0"
+polypie = "==0.2.0"
+pyserial = "==3.5"
+python-barcode = "==0.14.0"
+python-dateutil = "==2.8.1"
+python-engineio = "==4.4.1"
+python-escpos = "==3.0a8"
+python-socketio = "==5.7.1"
+pyyaml = "==6.0"
+requests = "==2.25.1"
+setuptools = "==67.7.1"
+six = "==1.16.0"
+typeguard = "==2.12.1"
+typing-extensions = "==4.5.0"
+tqdm = "==4.61.1"
+urllib3 = "==1.26.15"
+xlsxwriter = "==1.4.3"
+yoyo-migrations = "==7.3.2"
+ara-cloud-device-reporting = {version = "==0.1.5", index = "biosystems"}
+
+[requires]
+python_version = "3.11"
+
+[pipenv]
+allow_prereleases = true

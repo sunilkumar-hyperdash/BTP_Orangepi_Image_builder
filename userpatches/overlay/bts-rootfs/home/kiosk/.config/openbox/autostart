@@ -1,0 +1,3 @@
+#!/bin/sh
+
+# BTS kiosk application is started by kiosk.service.

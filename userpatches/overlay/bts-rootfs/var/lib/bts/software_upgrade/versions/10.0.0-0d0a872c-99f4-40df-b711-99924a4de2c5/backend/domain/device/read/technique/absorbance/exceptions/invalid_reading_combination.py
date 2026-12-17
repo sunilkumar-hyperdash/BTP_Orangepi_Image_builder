@@ -1,0 +1,2 @@
+class InvalidReadingCombination(Exception):
+    pass

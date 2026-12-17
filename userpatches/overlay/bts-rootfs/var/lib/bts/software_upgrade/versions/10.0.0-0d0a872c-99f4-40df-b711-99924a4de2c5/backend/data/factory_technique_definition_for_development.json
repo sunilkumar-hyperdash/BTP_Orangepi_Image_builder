@@ -1,0 +1,402 @@
+[
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.2,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 0.1,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "10",
+      "upper_limit": "25"
+    },
+    "id": "a1eecc25-63fe-4a9e-9614-3c7048cf171d",
+    "incubation_time": 0,
+    "initial_absorbance": 0.0,
+    "linearity_limit": 7.0,
+    "measure_type": "END_POINT",
+    "name": " DEV -  END POINT",
+    "normal_maximum_value": 5.0,
+    "normal_minimum_value": 3.5,
+    "quality_control_definition": [
+      {
+        "enabled": "ENABLED",
+        "lot": "abc",
+        "quality_control_level": 1,
+        "success_lower_limit": 10,
+        "success_upper_limit": 200
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 635,
+    "reference_reading_wavelength": null,
+    "sample_units": "g/dL",
+    "sample_volume": 400,
+    "stabilization_time": 0,
+    "standard_calibration_points": [
+      {
+        "concentration": 10.0,
+        "enabled": "ENABLED",
+        "lot": "zxy",
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "DISABLED",
+    "blank_upper_limit": 0.6,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 4.2,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "8500",
+      "upper_limit": "13000"
+    },
+    "id": "ce2cf746-f674-4eb5-b739-b3e1785eec1e",
+    "incubation_time": 180,
+    "initial_absorbance": 0.0,
+    "linearity_limit": 150.0,
+    "measure_type": "KINETIC",
+    "name": " DEV - KINETIC",
+    "normal_maximum_value": 64.0,
+    "normal_minimum_value": 13.0,
+    "quality_control_definition": [
+      {
+        "enabled": "ENABLED",
+        "lot": "abc",
+        "quality_control_level": 1,
+        "success_lower_limit": 10,
+        "success_upper_limit": 200
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "DECREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 340,
+    "reference_reading_wavelength": null,
+    "sample_units": "U/L",
+    "sample_volume": 400,
+    "stabilization_time": 0,
+    "standard_calibration_points": [
+      {
+        "concentration": 10.0,
+        "enabled": "ENABLED",
+        "lot": "zxy",
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "ENABLED",
+    "blank_upper_limit": 0.05,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 0.02,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "6",
+      "upper_limit": "12"
+    },
+    "id": "761ebb0e-df8d-44eb-8b02-f8b50d70701f",
+    "incubation_time": 0,
+    "initial_absorbance": 0.0,
+    "linearity_limit": 20.0,
+    "measure_type": "DIFFERENTIAL",
+    "name": " DEV -  DIFFERENTIAL",
+    "normal_maximum_value": 0.3,
+    "normal_minimum_value": 0.0,
+    "quality_control_definition": [
+      {
+        "enabled": "ENABLED",
+        "lot": "abc",
+        "quality_control_level": 1,
+        "success_lower_limit": 10,
+        "success_upper_limit": 200
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "INCREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 535,
+    "reference_reading_wavelength": null,
+    "sample_units": "mg/dL",
+    "sample_volume": 400,
+    "stabilization_time": 0,
+    "standard_calibration_points": [
+      {
+        "concentration": 10.0,
+        "enabled": "ENABLED",
+        "lot": "zxy",
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  },
+  {
+    "adjustment_constant": 0.0,
+    "adjustment_factor": 1.0,
+    "blank": "DISABLED",
+    "blank_upper_limit": 0.5,
+    "calibration": "STANDARD",
+    "constant": null,
+    "cuvette_carryover": {
+      "18": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0},
+      "32": {
+        "carryover_movement": "DISABLED",
+        "forward_steps_correction": 0,
+        "backward_steps_correction": 0}
+    },
+    "cuvette_type": "FLOW_CELL_CUVETTE",
+    "decimal_positions": 1,
+    "detection_limit": 3.0,
+    "dilution_factor": 1.0,
+    "factor": null,
+    "factor_range": {
+      "lower_limit": "15",
+      "upper_limit": "40"
+    },
+    "id": "f7cdeee4-7411-47e6-9b12-97abaebf2170",
+    "incubation_time": 0,
+    "initial_absorbance": 0.0,
+    "linearity_limit": 50.0,
+    "measure_type": "FIXED_TIME",
+    "name": " DEV -  FIXED_TIME",
+    "normal_maximum_value": 29.0,
+    "normal_minimum_value": 22.0,
+    "quality_control_definition": [
+      {
+        "enabled": "ENABLED",
+        "lot": "abc",
+        "quality_control_level": 1,
+        "success_lower_limit": 10,
+        "success_upper_limit": 200
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 2,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      },
+      {
+        "enabled": "DISABLED",
+        "lot": null,
+        "quality_control_level": 3,
+        "success_lower_limit": null,
+        "success_upper_limit": null
+      }
+    ],
+    "reaction_type": "DECREASING",
+    "reading_mode": "MONOCHROMATIC",
+    "reading_time": 0,
+    "reading_wavelength": 405,
+    "reference_reading_wavelength": null,
+    "sample_units": "mmol/L",
+    "sample_volume": 400,
+    "stabilization_time": 0,
+    "standard_calibration_points": [
+      {
+        "concentration": 10.0,
+        "enabled": "ENABLED",
+        "lot": "zxy",
+        "number": 1
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 2
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 3
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 4
+      },
+      {
+        "concentration": null,
+        "enabled": "DISABLED",
+        "lot": null,
+        "number": 5
+      }
+    ],
+    "temperature": 37.0,
+    "volume_correction_factor": 1.0
+  }
+]
