@@ -15,14 +15,16 @@
 *.img
 *.tar.gz
 *.patch
+.~lock.*
 
 b.sh
 .tmp
-kernel
+kernel/*
+!kernel/orange-pi-6.6-rk35xx
 output
-u-boot
+u-boot/*
+!u-boot/v2017.09-rk3588
 toolchains
-userpatches
 
 mkimage.sh
 
@@ -31,6 +33,7 @@ mkimage.sh
 !external/config/kernel
 !external/packages/bsp/common/etc/kernel
 !external/packages/bsp/rk3588/etc/kernel
+!userpatches/**/*.patch
 
 external/cache/.gpg
 external/cache/hash

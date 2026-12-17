@@ -452,7 +452,7 @@ if [[ ${IGNORE_UPDATES} != yes ]]; then
 
 	display_alert "Downloading sources" "" "info"
 
-	if [[ $BOARDFAMILY != "cix" ]]; then
+	if [[ $BOARDFAMILY != "cix" && ${SKIP_SUBMODULE_FETCH} != yes ]]; then
 
 		[[ $BUILD_OPT =~ u-boot|image ]] && fetch_from_repo "$BOOTSOURCE" "$BOOTDIR" "$BOOTBRANCH" "yes"
 
@@ -480,7 +480,7 @@ if [[ ${IGNORE_UPDATES} != yes ]]; then
 
 	fi
 
-	[[ $BUILD_OPT =~ kernel|image ]] && fetch_from_repo "$KERNELSOURCE" "$KERNELDIR" "$KERNELBRANCH" "yes"
+	[[ ${SKIP_SUBMODULE_FETCH} != yes && $BUILD_OPT =~ kernel|image ]] && fetch_from_repo "$KERNELSOURCE" "$KERNELDIR" "$KERNELBRANCH" "yes"
 
 	if [[ -n ${ATFSOURCE} ]]; then
 
