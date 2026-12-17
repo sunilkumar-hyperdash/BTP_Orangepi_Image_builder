@@ -1,8 +1,8 @@
 [submodule "kernel/orange-pi-6.6-rk35xx"]
 	path = kernel/orange-pi-6.6-rk35xx
-	url = git@github.com:sunilkumar-hyperdash/BTP_Orangepi_Image_Builder.git
+	url = https://github.com/sunilkumar-hyperdash/BTP_Orangepi_Image_builder.git
 	branch = kernel-bts-orangepi3b
 [submodule "u-boot/v2017.09-rk3588"]
 	path = u-boot/v2017.09-rk3588
-	url = git@github.com:sunilkumar-hyperdash/BTP_Orangepi_Image_Builder.git
+	url = https://github.com/sunilkumar-hyperdash/BTP_Orangepi_Image_builder.git
 	branch = uboot-bts-orangepi3b
